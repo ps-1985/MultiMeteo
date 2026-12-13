@@ -69,6 +69,8 @@ export interface MultiModelForecast {
   activeModels: WeatherModelId[];
   hourly: Record<WeatherVariable, HourlySpreadData[]>;
   units: Record<WeatherVariable, string>;
+  /** Offset of the location's local time from UTC, as returned by Open-Meteo. */
+  utcOffsetSeconds?: number;
   isOfflineCached?: boolean;
 }
 

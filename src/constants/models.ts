@@ -8,7 +8,7 @@ export const WEATHER_MODELS: Record<WeatherModelId, WeatherModelInfo> = {
     provider: 'European Centre for Medium-Range Weather Forecasts',
     country: 'Europa',
     flag: '🇪🇺',
-    color: '#10b981', // Emerald
+    color: '#2563c9',
     resolution: '~25 km',
     description: 'Gold standard globale. Riferimento per sinottica, fronti e geopotenziali a medio termine.'
   },
@@ -19,7 +19,7 @@ export const WEATHER_MODELS: Record<WeatherModelId, WeatherModelInfo> = {
     provider: 'Deutscher Wetterdienst (DWD)',
     country: 'Germania',
     flag: '🇩🇪',
-    color: '#3b82f6', // Blue
+    color: '#e07a1f',
     resolution: '~7-13 km',
     description: 'Fusione seamless ad alta risoluzione (ICON-EU + Global). Ottima resa orografica e termica.'
   },
@@ -30,18 +30,18 @@ export const WEATHER_MODELS: Record<WeatherModelId, WeatherModelInfo> = {
     provider: 'National Oceanic and Atmospheric Administration (NOAA)',
     country: 'USA',
     flag: '🇺🇸',
-    color: '#f59e0b', // Amber
+    color: '#1f9d55',
     resolution: '~13-22 km',
     description: 'Modello globale statunitense. Aggiornamenti quadridimensionali frequenti ogni 6 ore.'
   },
   meteofrance_seamless: {
     id: 'meteofrance_seamless',
     name: 'Météo-France Seamless',
-    shortName: 'M-France',
+    shortName: 'Météo-France',
     provider: 'Météo-France (ARPEGE / AROME)',
     country: 'Francia',
     flag: '🇫🇷',
-    color: '#8b5cf6', // Violet
+    color: '#7c4dcc',
     resolution: '~1.3-10 km',
     description: 'Accuratezza micro-meteorologica e convettiva eccellente, specialmente in Europa occidentale.'
   },
@@ -52,7 +52,7 @@ export const WEATHER_MODELS: Record<WeatherModelId, WeatherModelInfo> = {
     provider: 'UK Meteorological Office',
     country: 'Regno Unito',
     flag: '🇬🇧',
-    color: '#ec4899', // Pink
+    color: '#cc3d7a',
     resolution: '~10-17 km',
     description: 'Modello Unified Model globale. Riconosciuto per la precisione dei minimi barici atlantici.'
   },
@@ -63,7 +63,7 @@ export const WEATHER_MODELS: Record<WeatherModelId, WeatherModelInfo> = {
     provider: 'Japan Meteorological Agency',
     country: 'Giappone',
     flag: '🇯🇵',
-    color: '#ef4444', // Red
+    color: '#a88a00',
     resolution: '~13-20 km',
     description: 'Modello dell’agenzia meteorologica giapponese per sinottica globale e dinamiche marittime.'
   },
@@ -74,7 +74,7 @@ export const WEATHER_MODELS: Record<WeatherModelId, WeatherModelInfo> = {
     provider: 'Canadian Meteorological Centre (CMC)',
     country: 'Canada',
     flag: '🇨🇦',
-    color: '#06b6d4', // Cyan
+    color: '#1595a8',
     resolution: '~15-25 km',
     description: 'Global Environmental Multiscale model canadese. Specializzato in masse polari e fronti artici.'
   },
@@ -85,7 +85,7 @@ export const WEATHER_MODELS: Record<WeatherModelId, WeatherModelInfo> = {
     provider: 'Ufficio Federale di Meteorologia e Climatologia Svizzera',
     country: 'Svizzera / Alpi',
     flag: '🇨🇭',
-    color: '#f97316', // Orange
+    color: '#d43a2f',
     resolution: '~1-2.8 km (Ultra-HD)',
     description: 'Modello ad altissima risoluzione su Alpi e regioni limitrofe (Nord Italia, Francia SE, Svizzera, Austria Ovest).',
     isRegional: true,
@@ -121,7 +121,7 @@ export const WEATHER_VARIABLES: Record<WeatherVariable, {
 }> = {
   temperature_2m: {
     id: 'temperature_2m',
-    label: 'Temperatura a 2m',
+    label: 'Temperatura',
     unit: '°C',
     iconName: 'Thermometer',
     description: 'Temperatura dell’aria a 2 metri dal suolo',
@@ -137,7 +137,7 @@ export const WEATHER_VARIABLES: Record<WeatherVariable, {
   },
   wind_speed_10m: {
     id: 'wind_speed_10m',
-    label: 'Velocità Vento (10m)',
+    label: 'Vento',
     unit: 'km/h',
     iconName: 'Wind',
     description: 'Velocità media del vento sostenuto a 10 metri dal suolo',
@@ -145,7 +145,7 @@ export const WEATHER_VARIABLES: Record<WeatherVariable, {
   },
   wind_gusts_10m: {
     id: 'wind_gusts_10m',
-    label: 'Raffiche Vento',
+    label: 'Raffiche',
     unit: 'km/h',
     iconName: 'Zap',
     description: 'Massima raffica oraria prevista al suolo',
@@ -153,7 +153,7 @@ export const WEATHER_VARIABLES: Record<WeatherVariable, {
   },
   surface_pressure: {
     id: 'surface_pressure',
-    label: 'Pressione al Suolo',
+    label: 'Pressione',
     unit: 'hPa',
     iconName: 'Gauge',
     description: 'Pressione atmosferica locale al suolo (non ridotta al livello del mare)',

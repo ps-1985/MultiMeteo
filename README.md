@@ -41,14 +41,21 @@ MultiMeteo calcola in tempo reale il **Consenso Multi-Modello (Media ponderata)*
 - **Geocoding & GPS**:
   - Ricerca località in tempo reale (Open-Meteo Geocoding API).
   - Geolocalizzazione istantanea con un click tramite GPS del dispositivo.
-  - Scorciatoie rapide per le principali città (Milano, Roma, Firenze, Torino, Zurigo, Parigi, Londra, New York, Tokyo).
+  - Le località monitorate sul server compaiono come scorciatoie sotto il nome della città.
+
+- **Interfaccia (v2)**:
+  - Riepilogo dell'ora corrente (o di quella scelta sul grafico) con media, intervallo tra i modelli e grado di accordo.
+  - Sintesi dei prossimi 7 giorni: min/max della media, pioggia prevista, accordo tra i modelli.
+  - La legenda del grafico è anche l'interruttore dei modelli: la media si ricalcola subito, senza nuove richieste.
+  - Tabella ora per ora con gli scarti dalla media evidenziati.
+  - Sezione *Verifica*: previsto vs osservato per le località monitorate e classifica dei modelli per errore medio.
 
 ---
 
 ## 🛠️ Stack Tecnologico
 
 - **Framework**: [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) + [Vite 6](https://vite.dev/)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) (Design System Dark Mode denso in stile telemetria aeronautica)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) con token in CSS variables (`src/index.css`), tema chiaro/scuro che segue il sistema, font [Geist](https://vercel.com/font)
 - **Data Viz**: [Chart.js](https://www.chartjs.org/) + [react-chartjs-2](https://react-chartjs-2.js.org/)
 - **PWA Engine**: [vite-plugin-pwa](https://vite-pwa-org.netlify.app/) (Workbox Service Worker, manifest, offline precaching)
 - **Icone**: [Lucide React](https://lucide.dev/)
@@ -66,6 +73,8 @@ cd MultiMeteo
 npm install
 
 # 3. Avvia il server di sviluppo Vite
+#    (le chiamate a /api vanno alla VM; per un backend locale:
+#     MULTIMETEO_API=http://localhost:8086 npm run dev)
 npm run dev
 
 # 4. Compila per la produzione

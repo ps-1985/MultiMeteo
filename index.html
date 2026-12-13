@@ -1,18 +1,19 @@
 <!doctype html>
-<html lang="it" class="dark">
+<html lang="it">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <meta name="theme-color" content="#090d16" />
-    <meta name="description" content="MultiMeteo: Progressive Web App per il confronto multi-modello numerico in tempo reale (ECMWF, ICON, GFS, Météo-France, UKMO, JMA, GEM, MeteoSwiss) tramite Open-Meteo API." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="Confronto delle previsioni di 8 modelli meteorologici (ECMWF, ICON, GFS, Météo-France, UKMO, JMA, GEM, MeteoSwiss) e verifica della loro accuratezza." />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="MultiMeteo" />
-    <title>MultiMeteo • Previsioni Meteorologiche Multi-Modello</title>
+    <title>MultiMeteo</title>
   </head>
-  <body class="bg-[#080d1a] text-slate-100 min-h-screen">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

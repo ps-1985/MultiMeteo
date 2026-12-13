@@ -3,8 +3,17 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+// In sviluppo le chiamate a /api vengono girate al server di telemetria.
+// Default: la VM Ubuntu; per un server locale usa MULTIMETEO_API=http://localhost:8086
+const apiTarget = process.env.MULTIMETEO_API || 'http://100.115.154.44:8085'
+
 // https://vite.dev/config/
 export default defineConfig({
+  server: {
+    proxy: {
+      '/api': { target: apiTarget, changeOrigin: true }
+    }
+  },
   plugins: [
     react(),
     tailwindcss(),
@@ -12,14 +21,13 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'masked-icon.svg', 'icons/*.png'],
       manifest: {
-        name: 'MultiMeteo - Previsioni Multi-Modello',
+        name: 'MultiMeteo',
         short_name: 'MultiMeteo',
         description: 'Confronto multi-modello in tempo reale (ECMWF, ICON, GFS, Météo-France, UKMO, JMA, GEM, MeteoSwiss)',
-        theme_color: '#090d16',
-        background_color: '#090d16',
+        theme_color: '#f7f6f3',
+        background_color: '#f7f6f3',
         display: 'standalone',
-        orientation: 'portrait-primary',
-        icons: [
+                icons: [
           {
             src: '/pwa-192x192.png',
             sizes: '192x192',

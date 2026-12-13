@@ -188,6 +188,7 @@ export async function fetchMultiModelForecast(
       activeModels: presentModels,
       hourly: hourlyResult,
       units,
+      utcOffsetSeconds: typeof data.utc_offset_seconds === 'number' ? data.utc_offset_seconds : undefined,
       isOfflineCached: false
     };
 
