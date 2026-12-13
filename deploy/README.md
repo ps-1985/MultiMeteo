@@ -115,3 +115,16 @@ Oppure specificando l'utente SSH della VM (se diverso da `ubuntu`):
 ```bash
 REMOTE_USER="paolo" ./deploy/deploy.sh
 ```
+
+---
+
+## Backend di verifica (API su porta 8086)
+
+nginx gira `/api/` al server Node in `/var/www/multimeteo/server`, gestito da systemd così riparte da solo dopo crash e riavvii:
+
+```bash
+sudo cp deploy/systemd/multimeteo-api.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now multimeteo-api
+journalctl -u multimeteo-api -f
+```

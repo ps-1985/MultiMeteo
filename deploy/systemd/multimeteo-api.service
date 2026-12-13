@@ -1,0 +1,25 @@
+# /etc/systemd/system/multimeteo-api.service
+# Backend di verifica MultiMeteo (Express + SQLite) sulla porta 8086.
+# nginx (deploy/nginx/multimeteo.conf) gira /api/ verso questo servizio.
+#
+#   sudo cp deploy/systemd/multimeteo-api.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now multimeteo-api
+#   journalctl -u multimeteo-api -f
+
+[Unit]
+Description=MultiMeteo API (verifica modelli e logger H24)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/var/www/multimeteo/server
+ExecStart=/usr/bin/node /var/www/multimeteo/server/index.js
+Environment=NODE_ENV=production
+Environment=PORT=8086
+Environment=DATA_DIR=/var/www/multimeteo/data
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
